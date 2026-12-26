@@ -1,0 +1,4 @@
+a56725de6ed503a0530daa770a140c12546ec9adfdb7a1ccf19ecbd071519db1  GridPath-QA-Fixtures-Free-Sample-CKGI.zip
+3ba91726dec76b9dbfbdd25865e260dec836cea8c90dd6204065192cbcf74266  PatchFence-QA-Free-Offline-CKGI.zip
+595746054d52c3a95b8e51ede6329de8df48b207147a01d3930533c4750e5b2f  Tabletop-Symbol-Kit-Free-Sample-CKGI.zip
+dfef8fedf2d6e1b1bc5dcc827180812721f6be4274cd6bf6e8bfeb1ff3179d1b  TraceLatch-QA-Free-Offline-CKGI.zip
