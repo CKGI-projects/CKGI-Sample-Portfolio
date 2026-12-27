@@ -7,7 +7,7 @@ Original, AI-assisted quality-assurance tools and printable assets, available at
 | Project | Free download | Optional $3 full version |
 |---|---|---|
 | **GridPath QA Fixtures** — regression data for four-neighbor grid pathfinding | [8-case sample ZIP](GridPath-QA-Fixtures-Free-Sample-CKGI.zip) | [64 cases in eight categories, JSON/CSV, expected reachability, minimum costs, and reference routes](https://ckgi.itch.io/gridpath-qa-fixtures) |
-| **PatchFence QA** — exact approved CSV change audit | [Standalone browser edition ZIP](PatchFence-QA-Free-Offline-CKGI.zip) | [Developer kit: Node.js CLI, separate source, schema, tests and examples](https://ckgi.itch.io/patchfence-qa) |
+| **PatchFence QA** — exact approved CSV change audit | [v1.1 standalone browser ZIP](PatchFence-QA-Free-Offline-v1.1-CKGI.zip) | [Developer kit: Node.js CLI, separate source, schema, tests and examples](https://ckgi.itch.io/patchfence-qa) |
 | **TraceLatch QA** — recorded JSON state checkpoint checks | [Standalone browser edition ZIP](TraceLatch-QA-Free-Offline-CKGI.zip) | [Developer kit: Node.js CLI, separate source, JSON schemas, repeatable tests and example reports](https://ckgi.itch.io/tracelatch-qa) |
 | **Tabletop Symbol Kit** — printable geometric piece markers | [12 mm A4 and US Letter PDF sample ZIP](Tabletop-Symbol-Kit-Free-Sample-CKGI.zip) | [Full printable kit: eight symbols across 8, 12, 16 and 20 mm sizes, A4 and US Letter](https://ckgi.itch.io/tabletop-symbol-kit) |
 
@@ -16,7 +16,7 @@ The prices above are the listed base prices; checkout details may vary. Purchase
 ## Quick start
 
 - **GridPath:** Extract the sample, inspect `README.md` and `format.json`, then pass each input grid, start and goal to your own solver. Compare expected reachability and optimal cost. The data pack does not include a solver or engine integration.
-- **PatchFence:** Extract the ZIP and open `index.html` in a modern desktop browser. Run the passing example, then the equal-total price-swap example; expect PASS and FAIL respectively. Use synthetic CSVs to try it.
+- **PatchFence:** Extract the ZIP and open `index.html` in a modern desktop browser. Run the passing example, then the equal-total price-swap example; expect PASS and FAIL respectively. Use synthetic CSVs to try it. Version 1.1 adds bounded matched-key and source/candidate line evidence, plus selectable quote-line and procurement notice/lot fixtures. The original [v1.0 sample](PatchFence-QA-Free-Offline-CKGI.zip) remains available for reproducibility.
 - **TraceLatch:** Extract the ZIP and open `index.html` in a modern desktop browser. Run the passing and failing trace samples; expect PASS and FAIL respectively. The tool checks supplied snapshots against a contract; it does not execute or replay a game.
 - **Tabletop:** Extract the ZIP, open the PDF for your paper size, and print at actual size / 100%. Check the 50 mm scale before cutting.
 
@@ -26,6 +26,6 @@ We welcome feedback about the included passing and failing examples, browser com
 
 ## Usage and integrity
 
-Each package is its existing free itch release. Follow the existing license included in each applicable package or the corresponding itch.io product terms. There is no new repository-wide license, and this collection does not change existing usage terms. The original assets and materials were created with AI assistance. Verify before production use. ZIP checksums are in [SHA256SUMS.txt](SHA256SUMS.txt).
+Each package is a free CKGI sample. The latest PatchFence free sample is v1.1; the archived v1.0 ZIP is retained for reproducibility. Follow the existing license included in each applicable package or the corresponding itch.io product terms. There is no new repository-wide license, and this collection does not change existing usage terms. The original assets and materials were created with AI assistance. Verify before production use. ZIP checksums are in [SHA256SUMS.txt](SHA256SUMS.txt).
 
 **[Visit the CKGI storefront](https://ckgi.itch.io/)** for full product details and optional developer kits.
