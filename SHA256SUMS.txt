@@ -4,3 +4,4 @@ a56725de6ed503a0530daa770a140c12546ec9adfdb7a1ccf19ecbd071519db1  GridPath-QA-Fi
 dfef8fedf2d6e1b1bc5dcc827180812721f6be4274cd6bf6e8bfeb1ff3179d1b  TraceLatch-QA-Free-Offline-CKGI.zip
 10451a27f387f943cb1ff73ce54523ce961e6c165c5103383a26ec62d709fef0  PatchFence-QA-Free-Offline-v1.1-CKGI.zip
 054c07e0a56e25e11a60b0c5f603c8c0d2b3384fc6a29e889e301fd14906e9f8  PatchFence-QA-Free-Offline-v1.2-CKGI.zip
+06daddaa3b71aa00d385a9d30fbf48a4d4aa4c6b05f283ac74c481a6abb3c479  ResultSentry-QA-Free-v1.0-CKGI.zip
