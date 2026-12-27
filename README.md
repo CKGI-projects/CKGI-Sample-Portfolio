@@ -20,6 +20,19 @@ The prices above are the listed base prices; checkout details may vary. Purchase
 - **TraceLatch:** Extract the ZIP and open `index.html` in a modern desktop browser. Run the passing and failing trace samples; expect PASS and FAIL respectively. The tool checks supplied snapshots against a contract; it does not execute or replay a game.
 - **Tabletop:** Extract the ZIP, open the PDF for your paper size, and print at actual size / 100%. Check the 50 mm scale before cutting.
 
+## Changelog
+
+### PatchFence QA v1.1.0 — December 27, 2026
+
+- Added exact matched-key and matched required-edit evidence with before/after record line numbers; bounded details and explicit evidence completeness.
+- Added synthetic quote-line and notice/lot/version demo controls, preserving exact string identity, order independence, duplicate rejection and separate award records. No automatic procurement lineage inference.
+- 50 automated tests and 11 CLI fixture reports passed; all three demo sets passed their positive controls and rejected their negative controls in the live itch browser build. Mobile and cross-browser compatibility remain unverified.
+- Original v1.0 free sample remains linked above; both full developer versions are listed at $3 on itch.io.
+
+### December 26, 2026 — initial portfolio
+
+GridPath, PatchFence v1.0, TraceLatch v1.0 and Tabletop Symbol Kit free samples and optional full-version links were published. Each retains its included license and original version.
+
 ## Testing and feedback
 
 We welcome feedback about the included passing and failing examples, browser compatibility, and report export. Please report the product, OS/browser, expected result, actual result and a minimal *synthetic* reproduction in an issue if enabled. Do not upload production data, credentials or personal information. These early releases are desktop-first; mobile compatibility is not yet verified. No purchase is required to provide feedback.
