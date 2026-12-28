@@ -9,10 +9,10 @@ Original, AI-assisted quality-assurance tools and printable assets, available at
 | **GridPath QA Fixtures** — regression data for four-neighbor grid pathfinding | [8-case sample ZIP](GridPath-QA-Fixtures-Free-Sample-CKGI.zip) | [64 cases in eight categories, JSON/CSV, expected reachability, minimum costs, and reference routes](https://ckgi.itch.io/gridpath-qa-fixtures) |
 | **PatchFence QA** — exact approved CSV change audit | [v1.2 standalone browser ZIP](PatchFence-QA-Free-Offline-v1.2-CKGI.zip) | [Developer kit: Node.js CLI, separate source, schema, tests and examples](https://ckgi.itch.io/patchfence-qa) |
 | **TraceLatch QA** — recorded JSON state checkpoint checks | [Standalone browser edition ZIP](TraceLatch-QA-Free-Offline-CKGI.zip) | [Developer kit: Node.js CLI, separate source, JSON schemas, repeatable tests and example reports](https://ckgi.itch.io/tracelatch-qa) |
-| **ResultSentry QA** — MCP tool result handoff fixtures and exact JSON checker | [v1.0 free Python ZIP (8 cases)](ResultSentry-QA-Free-v1.0-CKGI.zip) | Planned $3 developer kit: 32 cases, full test suite, generator and adapter example; itch listing is still a draft. See [storefront](https://ckgi.itch.io/) when launched. |
+| **ResultSentry QA** — MCP tool result handoff fixtures and exact JSON checker | [v1.0 free Python ZIP (8 cases)](ResultSentry-QA-Free-v1.0-CKGI.zip) | [32 cases, full test suite, generator and adapter example](https://ckgi.itch.io/resultsentry-qa) |
 | **Tabletop Symbol Kit** — printable geometric piece markers | [12 mm A4 and US Letter PDF sample ZIP](Tabletop-Symbol-Kit-Free-Sample-CKGI.zip) | [Full printable kit: eight symbols across 8, 12, 16 and 20 mm sizes, A4 and US Letter](https://ckgi.itch.io/tabletop-symbol-kit) |
 
-For published products, the prices above are listed base prices; checkout details may vary. ResultSentry's developer price is proposed until launch. Purchases are made at itch.io, not GitHub. The free browser editions are functional offline tools, not time-limited trials.
+The prices above are listed base prices; checkout details may vary. Purchases are made at itch.io, not GitHub. The free browser editions are functional offline tools, not time-limited trials.
 
 ## Quick start
 
@@ -28,7 +28,7 @@ For published products, the prices above are listed base prices; checkout detail
 ### ResultSentry QA v1.0.0 — December 27, 2026
 
 - Published the functional free CLI with 8 original tool-result handoff test scenarios, positive/negative captures, manually specified failure IDs and structural schemas. 56 named tests and 16 targeted mutants on both Python versions across the expanded internal corpus.
-- Optional 32-case developer kit prepared; paid itch listing remains a private draft, not available for purchase yet. No claims of live SDK or cross-platform testing. All prior free ZIPs remain available.
+- Optional 32-case developer kit is available for $3 on [itch.io](https://ckgi.itch.io/resultsentry-qa), alongside the free sample downloaded directly from itch or GitHub. No claims of live SDK or cross-platform testing. All prior free ZIPs remain available.
 
 ### PatchFence QA v1.2.0 — December 27, 2026
 
