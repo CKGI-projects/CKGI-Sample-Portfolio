@@ -9,7 +9,7 @@ Original, AI-assisted quality-assurance tools and printable assets, available at
 | **GridPath QA Fixtures** — regression data for four-neighbor grid pathfinding | [8-case sample ZIP](GridPath-QA-Fixtures-Free-Sample-CKGI.zip) | [64 cases in eight categories, JSON/CSV, expected reachability, minimum costs, and reference routes](https://ckgi.itch.io/gridpath-qa-fixtures) |
 | **PatchFence QA** — exact approved CSV change audit | [v1.2 standalone browser ZIP](PatchFence-QA-Free-Offline-v1.2-CKGI.zip) | [Developer kit: Node.js CLI, separate source, schema, tests and examples](https://ckgi.itch.io/patchfence-qa) |
 | **TraceLatch QA** — recorded JSON state checkpoint checks | [Standalone browser edition ZIP](TraceLatch-QA-Free-Offline-CKGI.zip) | [Developer kit: Node.js CLI, separate source, JSON schemas, repeatable tests and example reports](https://ckgi.itch.io/tracelatch-qa) |
-| **ResultSentry QA** — MCP tool result handoff fixtures and exact JSON checker | [v1.0 free Python ZIP (8 cases)](ResultSentry-QA-Free-v1.0-CKGI.zip) | [32 cases, full test suite, generator and adapter example](https://ckgi.itch.io/resultsentry-qa) |
+| **ResultSentry QA** — MCP tool result handoff fixtures and exact JSON checker | [v1.1 free Python ZIP (8 cases)](ResultSentry-QA-Free-v1.1-CKGI.zip) · [v1.0](ResultSentry-QA-Free-v1.0-CKGI.zip) | [32 cases, full test suite, generator and adapter example](https://ckgi.itch.io/resultsentry-qa) |
 | **Tabletop Symbol Kit** — printable geometric piece markers | [12 mm A4 and US Letter PDF sample ZIP](Tabletop-Symbol-Kit-Free-Sample-CKGI.zip) | [Full printable kit: eight symbols across 8, 12, 16 and 20 mm sizes, A4 and US Letter](https://ckgi.itch.io/tabletop-symbol-kit) |
 
 The prices above are listed base prices; checkout details may vary. Purchases are made at itch.io, not GitHub. The free browser editions are functional offline tools, not time-limited trials.
@@ -21,9 +21,15 @@ The prices above are listed base prices; checkout details may vary. Purchases ar
 - **TraceLatch:** Extract the ZIP and open `index.html` in a modern desktop browser. Run the passing and failing trace samples; expect PASS and FAIL respectively. The tool checks supplied snapshots against a contract; it does not execute or replay a game.
 - **Tabletop:** Extract the ZIP, open the PDF for your paper size, and print at actual size / 100%. Check the 50 mm scale before cutting.
 
-- **ResultSentry:** Extract and run `python resultsentry.py fixtures/free/contract.json fixtures/free/good.json` then replace `good.json` with `bad.json` for a failing synthetic control. Run `python smoke_test.py` to reproduce the free pack checks. Tested on Linux Python 3.12 and 3.13. It checks developer-provided captured JSON, not a live MCP SDK or model behavior.
+- **ResultSentry:** Extract and run `python resultsentry.py fixtures/free/contract.json fixtures/free/good.json` then replace `good.json` with `bad.json` for a failing synthetic control. Run `python smoke_test.py` to reproduce the free pack checks. v1.1 adds optional `--junit-xml NEW_FILE` for CI reports and clearer input errors. Tested on Linux Python 3.12 and 3.13. It checks developer-provided captured JSON, not a live MCP SDK or model behavior.
 
 ## Changelog
+
+### ResultSentry QA v1.1.0 — December 28, 2026
+
+- Added optional JUnit XML export with explicit failed assertions, unexpected cases and invalid audits; the output path must be new to prevent overwrites. Invalid input identifies the contract or observations role.
+- 69 automated tests per Linux Python 3.12/3.13, 128 individual CLI checks and all 22 targeted defect injections passed on both interpreters. Eight prior valid reports match v1.0 except version. No hosted CI, live SDK or broader OS claims.
+- The [v1.0 free sample](ResultSentry-QA-Free-v1.0-CKGI.zip) remains available; both developer kits remain $3 on [itch.io](https://ckgi.itch.io/resultsentry-qa).
 
 ### ResultSentry QA v1.0.0 — December 27, 2026
 

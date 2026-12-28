@@ -5,3 +5,4 @@ dfef8fedf2d6e1b1bc5dcc827180812721f6be4274cd6bf6e8bfeb1ff3179d1b  TraceLatch-QA-
 10451a27f387f943cb1ff73ce54523ce961e6c165c5103383a26ec62d709fef0  PatchFence-QA-Free-Offline-v1.1-CKGI.zip
 054c07e0a56e25e11a60b0c5f603c8c0d2b3384fc6a29e889e301fd14906e9f8  PatchFence-QA-Free-Offline-v1.2-CKGI.zip
 06daddaa3b71aa00d385a9d30fbf48a4d4aa4c6b05f283ac74c481a6abb3c479  ResultSentry-QA-Free-v1.0-CKGI.zip
+5f4a50629960d710cd2cc46f055d5b4b37b518f09e4bf82ec868647b6cc4351b  ResultSentry-QA-Free-v1.1-CKGI.zip
