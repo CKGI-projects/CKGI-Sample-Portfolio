@@ -23,6 +23,17 @@ The prices above are listed base prices; checkout details may vary. Purchases ar
 
 - **ResultSentry:** Extract and run `python resultsentry.py fixtures/free/contract.json fixtures/free/good.json` then replace `good.json` with `bad.json` for a failing synthetic control. Run `python smoke_test.py` to reproduce the free pack checks. v1.1 adds optional `--junit-xml NEW_FILE` for CI reports and clearer input errors. Tested on Linux Python 3.12 and 3.13. It checks developer-provided captured JSON, not a live MCP SDK or model behavior.
 
+## ResultSentry v1.1: a reproducible pass/fail check
+
+In a fresh extraction of the published free ZIP, run these two commands with Python 3.12 or 3.13. Use fresh output filenames; the tool intentionally rejects overwrites.
+
+```sh
+python resultsentry.py fixtures/free/contract.json fixtures/free/good.json --junit-xml good.xml
+python resultsentry.py fixtures/free/contract.json fixtures/free/bad.json --junit-xml bad.xml
+```
+
+Verified December 29 on Linux Python 3.12.16: the healthy capture returned exit 0, PASS and JUnit 12 checks / 0 failures. The deliberately damaged capture returned exit 1, FAIL and 12 checks / 8 failures, including missing fields, changed types and a missing view. These are eight synthetic fixture cases with twelve assertions in the JUnit report, not live customer tests. The included `smoke_test.py` also verified exact failure identities, invalid-input rejection, and the no-overwrite guard. See the [v1.1 development update](https://ckgi.itch.io/resultsentry-qa/devlog/1932493/resultsentry-qa-v11-ci-ready-failure-reports).
+
 ## Changelog
 
 ### ResultSentry QA v1.1.0 — December 28, 2026
@@ -40,7 +51,7 @@ The prices above are listed base prices; checkout details may vary. Purchases ar
 
 - Added input byte count, representation type, SHA-256 and physical record-start line basis. Pasted text is labeled re-encoded UTF-8; file inputs hash supplied bytes.
 - Added bounded per-side checked, unmatched and skipped row coverage; ambiguous identities halt all value comparison.
-- 74 automated checks and 15 exact CLI fixture reports passed; all six live browser demo controls and a duplicate-key negative control behaved as expected. Mobile/cross-browser and live file chooser not verified.
+- 74 automated checks and 15 exact CLI fixture reports passed; all six live browser demo controls and a duplicate-key negative control behaved as expected. The founder also reported a successful check on one Android phone; broader mobile/cross-browser and live file chooser behavior remain unverified.
 - All earlier samples retained; the developer archive remains optional at $3 on itch.io.
 
 ### PatchFence QA v1.1.0 — December 27, 2026
@@ -56,7 +67,7 @@ GridPath, PatchFence v1.0, TraceLatch v1.0 and Tabletop Symbol Kit free samples 
 
 ## Testing and feedback
 
-We welcome feedback about the included passing and failing examples, browser compatibility, and report export. Please report the product, OS/browser, expected result, actual result and a minimal *synthetic* reproduction in an issue if enabled. Do not upload production data, credentials or personal information. These early releases are desktop-first; mobile compatibility is not yet verified. No purchase is required to provide feedback.
+We welcome feedback about the included passing and failing examples, browser compatibility, and report export. Please report the product, OS/browser, expected result, actual result and a minimal *synthetic* reproduction in an issue if enabled. Do not upload production data, credentials or personal information. These early releases are desktop-first; only the single founder-reported PatchFence v1.2 Android check has been noted, not broad mobile compatibility. No purchase is required to provide feedback.
 
 ## Usage and integrity
 
