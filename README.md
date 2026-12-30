@@ -23,6 +23,51 @@ The prices above are listed base prices; checkout details may vary. Purchases ar
 
 - **ResultSentry:** Extract and run `python resultsentry.py fixtures/free/contract.json fixtures/free/good.json` then replace `good.json` with `bad.json` for a failing synthetic control. Run `python smoke_test.py` to reproduce the free pack checks. v1.1 adds optional `--junit-xml NEW_FILE` for CI reports and clearer input errors. Tested on Linux Python 3.12 and 3.13. It checks developer-provided captured JSON, not a live MCP SDK or model behavior.
 
+## PatchFence v1.2: catch an accidental product CSV edit
+
+A correct price total can hide an unrelated field change. For example, Shopify's [product CSV import guidance](https://help.shopify.com/en/manual/products/import-export/import-products#considerations-for-overwriting-your-product-details-using-an-import-csv-file) explains that an included blank Vendor value can overwrite the existing value when matching-handle overwrite is enabled.
+
+Try the free [PatchFence browser sample](https://ckgi.itch.io/patchfence-qa) (Run tool), or extract the [offline ZIP](PatchFence-QA-Free-Offline-v1.2-CKGI.zip) and open `index.html`. Copy these synthetic inputs into Before CSV, After CSV, and Plan JSON respectively.
+
+**Before CSV**
+
+```csv
+Title,URL handle,Price,Vendor
+Felt Dice,felt-dice,12.00,North Mill
+Blue Sleeves,blue-sleeves,8.00,North Mill
+```
+
+**After CSV (approved)**
+
+```csv
+Title,URL handle,Price,Vendor
+Felt Dice,felt-dice,10.00,North Mill
+Blue Sleeves,blue-sleeves,8.00,North Mill
+```
+
+**Plan JSON**
+
+```json
+{
+  "keys": ["URL handle"],
+  "changes": [
+    {"key":{"URL handle":"felt-dice"},"column":"Price","from":"12.00","to":"10.00"}
+  ]
+}
+```
+
+Click **Run exact audit**. Expect PASS, 2 rows on each side, 1/1 required edits matched, 0 issues. Now replace only the After CSV with this deliberately faulty candidate:
+
+```csv
+Title,URL handle,Price,Vendor
+Felt Dice,felt-dice,10.00,
+Blue Sleeves,blue-sleeves,8.00,North Mill
+```
+
+Run again. Expect FAIL with one `UNAUTHORIZED_EDIT` for `felt-dice`, Vendor, from `North Mill` to an empty string. Both edited CSVs have the same $18.00 sum of prices; only the second loses the vendor. CKGI verified both controls on the published itch browser v1.2 on December 30, 2026, and independently checked the released free offline engine against a Python CSV/Decimal oracle. The optional $3 developer version adds the CLI, source, fixtures and tests.
+
+**Scope:** This is a tiny partial, illustrative CSV, not a complete Shopify import file. Do not upload it to a store. Real product exports may repeat handles for variants or images; choose a stable unique row key that matches the data or stop if no such key exists. PatchFence compares supplied text and cannot certify a safe import, validate Shopify-specific business rules, recover data or guarantee approval authenticity. Back up actual products and use Shopify's own [CSV guidance](https://help.shopify.com/en/manual/products/import-export/using-csv) and small test imports as appropriate.
+
 ## ResultSentry v1.1: a reproducible pass/fail check
 
 In a fresh extraction of the published free ZIP, run these two commands with Python 3.12 or 3.13. Use fresh output filenames; the tool intentionally rejects overwrites.
