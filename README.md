@@ -23,6 +23,16 @@ The prices above are listed base prices; checkout details may vary. Purchases ar
 
 - **ResultSentry:** Extract and run `python resultsentry.py fixtures/free/contract.json fixtures/free/good.json` then replace `good.json` with `bad.json` for a failing synthetic control. Run `python smoke_test.py` to reproduce the free pack checks. v1.1 adds optional `--junit-xml NEW_FILE` for CI reports and clearer input errors. Tested on Linux Python 3.12 and 3.13. It checks developer-provided captured JSON, not a live MCP SDK or model behavior.
 
+## GridPath: distinguish cheapest route from fewest moves
+
+Extract the [free eight-case ZIP](GridPath-QA-Fixtures-Free-Sample-CKGI.zip) and find `GRID-041` in `fixtures.json`. The start is `[0,1]`, the goal `[4,1]`, and the middle row is `[1,8,8,8,1]` between two rows of ones. Using the documented four-neighbor entry-cost model:
+
+- Four moves straight across cost **25** (8 + 8 + 8 + 1).
+- Six moves via either outside row cost **6**, which is the minimum cost.
+- Assert `min_cost == 6` and independently `min_steps == 4`. A minimum-cost path need not have four moves or match the supplied reference path exactly.
+
+CKGI rechecked all eight free fixtures against an independent shortest-path calculation and validated reference path endpoints, adjacency, passability and costs on December 31, 2026. This is regression data, not a pathfinding implementation or engine integration. The [optional $3 pack](https://ckgi.itch.io/gridpath-qa-fixtures) expands coverage to 64 cases.
+
 ## PatchFence v1.2: catch an accidental product CSV edit
 
 A correct price total can hide an unrelated field change. For example, Shopify's [product CSV import guidance](https://help.shopify.com/en/manual/products/import-export/import-products#considerations-for-overwriting-your-product-details-using-an-import-csv-file) explains that an included blank Vendor value can overwrite the existing value when matching-handle overwrite is enabled.
